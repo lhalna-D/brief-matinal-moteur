@@ -1,7 +1,7 @@
 # Brief Matinal — contexte du projet
 
 > Fichier à lire en premier dans une nouvelle conversation avec Claude pour reprendre le projet.
-> Dernière mise à jour : 24 novembre 2026.
+> Dernière mise à jour : 4 décembre 2026.
 
 ## Objectif
 
@@ -34,7 +34,8 @@ Couverture : France, zone euro, États-Unis en priorité ; Royaume-Uni, Japon, C
   - Déclenchement : `CRON_TZ=Europe/Paris 47 6 * * 1-5` (6h47, PDF dans Drive vers 7h).
   - Chaque matin : **session neuve** (historique vide → consommation faible), modèle **Sonnet** (`claude-sonnet-5-5`).
   - La session clone ce dépôt public `lhalna-D/brief-matinal-moteur` en lecture seule et suit `INSTRUCTIONS.md`.
-  - Notification push à la fin.
+  - **Notification push quotidienne** envoyée explicitement (outil `PushNotification`) dès que le PDF est dans Drive :
+    rappel de lecture avec le titre du jour et le lien. (Avant le 4 déc., la plateforme ne notifiait pas les succès « ordinaires ».)
   - **L'URL de l'Apps Script et le mot de passe de dépôt sont dans le texte de la tâche planifiée**, jamais dans ce dépôt public.
 - **Dépôt dans Drive** : via une **Google Apps Script** (application Web, exécutée au nom de l'utilisateur), code dans
   `apps_script_depot_drive.gs`. Elle accepte un PDF en base64 + mot de passe, et remplace le fichier du jour s'il existe.
@@ -66,6 +67,7 @@ Couverture : France, zone euro, États-Unis en priorité ; Royaume-Uni, Japon, C
 - **24 nov.** : la section taux 10 ans était vide depuis ~1 semaine (le tableau `tradingeconomics.com/bonds` est passé en
   JavaScript). Correctif : pages pays Trading Economics (source principale, datée, recoupée avec Yahoo `^TNX` et FRED),
   Boursorama en secours (attention : parfois en retard de plusieurs jours) + alerte `ATTENTION taux 10 ans manquants`.
+- **4 déc.** : ajout d'une notification push systématique à chaque brief déposé (l'utilisateur ne recevait rien en cas de succès).
 
 ## Autres éléments
 

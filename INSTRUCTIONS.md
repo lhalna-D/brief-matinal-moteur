@@ -50,7 +50,11 @@ Travailler à la racine de ce dépôt (cloné en lecture seule).
 6. **Dépôt Drive** : `python3 upload.py "out/Brief Matinal - JOUR.pdf"` avec les variables `BRIEF_UPLOAD_URL` et
    `BRIEF_UPLOAD_SECRET` fournies dans le message de la tâche planifiée. La réponse doit contenir `"ok":true`.
    En cas d'échec réseau, réessayer 2 fois (30 s d'intervalle). Un nouveau dépôt le même jour remplace l'ancien fichier.
-7. Terminer par un résumé de 3 lignes : nom du fichier, lien Drive, éventuelles données manquantes.
+7. **Notification (obligatoire, chaque jour)** : dès que `upload.py` répond `"ok":true`, envoyer une notification push
+   (outil `PushNotification`) servant de rappel de lecture, même quand tout s'est bien passé. Exemple :
+   « 📰 Ton Brief Matinal du lundi 7 déc. est dans Drive — à la une : <1re puce de l'essentiel>. <lien Drive> ».
+   En cas d'échec définitif du dépôt, notifier aussi en expliquant l'erreur.
+8. Terminer par un résumé de 3 lignes : nom du fichier, lien Drive, éventuelles données manquantes.
 
 ## Règles
 
